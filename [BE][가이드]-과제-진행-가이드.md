@@ -20,4 +20,8 @@
 
 위와 같은 1개의 큰 과제를 아래와 같이 나눌 수 있습니다.
 1. 마이그레이션 + 엔티티 코드 리뷰
-    - 해당 단계에서는 
+    - 해당 단계에서는 DB column naming, indexing 등을 리뷰합니다.
+    - 또한 DB table과 Entity가 동일한지 리뷰합니다.
+2. API 코드 작성
+    - 해당 단계에서는 service, controller layer 코드를 작성하고, 리뷰를 합니다.
+    - API에 대한 테스트 코드 및 API Docs도 작성합니다.
