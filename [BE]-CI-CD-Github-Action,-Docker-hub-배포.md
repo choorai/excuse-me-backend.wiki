@@ -14,3 +14,5 @@ Github Action을 활용하여 빌드된 스프링 산출물을 Docker 이미지�
 3. Code Deploy OR SSH 명령어를 통해 EC2에서 컨테이너를 재기동하는 방식 사용
 
 ![image](https://github.com/choorai/excuse-me-backend/assets/24751937/25a473ee-8cec-4fb8-9800-3ac9a6225a45)
+
+### 적용해보기 (아직 계정도 없고해서 나중에 정리해볼 예정)
