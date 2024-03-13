@@ -56,3 +56,104 @@ output {
 - pw : 설정한 pw
 로 로그인
 
+
+# 2. filebeat 연결하기 (*추후 내용 정리 할 것)
+![image](https://github.com/choorai/excuse-me-backend/assets/81295661/dd94f38f-d5b2-4448-bc6f-df560e3f7208)
+
+
+- 해당 레포 아래 filebeat 폴더 만들고 filebeat.yml 생성
+
+- dockerfile 생성
+- filebeat.yml작성 -> 
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+  - /logs/*.log
+
+
+output.logstash:
+ hosts: ["logstash:5044"]
+
+- logstash.conf수정
+
+
+- 띄우니까?  
+
+로그스태시 에러 발생
+logstash-1       | [2024-03-13T14:07:47,714][WARN ][logstash.outputs.elasticsearch][main] Attempted to resurrect connection to dead ES instance, but got an error {:url=>"http://logstash_internal:xxxxxx@elasticsearch:9200/", :exception=>LogStash::Outputs::ElasticSearch::HttpClient::Pool::BadResponseCodeError, :message=>"Got response code '401' contacting Elasticsearch at URL 'http://elasticsearch:9200/'"}
+
+https://hstory0208.tistory.com/entry/ELK-Logstash-401-Unauthorized-%EC%97%90%EB%9F%AC
+
+-> logstash.conf 기본계정 elastic 으로 바꿈
+
+해결
+
+
+띄웠더니?
+![image](https://github.com/choorai/excuse-me-backend/assets/81295661/7c768d14-cf22-465f-ad1d-555b55cdf6ce)
+
+
+이제 Elastic의 index를 설정을 위해 메뉴에서 Management의 Stack Management 클릭
+
+Kibana의 index Patterns 로 진입한다. 아래와 같은 index patterns을 등록 할 수 있다
+
+
+해주니까
+<img width="1267" alt="스크린샷 2024-03-13 오후 11 32 59" src="https://github.com/choorai/excuse-me-backend/assets/81295661/b101e086-0cdd-4546-9661-0b48d255202e">
+
+요런 창이 뜸
+
+
+근데 뭔지 모르겠음
+
+
+http://localhost:9200/access-log/_search
+
+쳐서 들어가보면
+{"took":2,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":0,"relation":"eq"},"max_score":null,"hits":[]}}
+
+이런 상황
+뭔 정보가 없느 ㄴ느낌?
+
+
+https://mangkyu.tistory.com/197
+
++백로그 : 로깅 메세지 파싱하기
+
+인덱스 이름 바꿔봄
+
+
+몰라
+
+근데 걍 docker container 내에 log 폴더에? .log 파일들이 안잡힘
+
+-> filebeat 컨테이너내에 폴더 이름이 ㅣogs네
+
+
+https://www.inflearn.com/questions/756481/docker-compose-yml-%EC%88%98%EC%A0%95%ED%9B%84-restart-%ED%95%A0%EB%95%8C-%EB%AC%B8%EC%9D%98-%EB%93%9C%EB%A0%A4%EC%9A%94
+
+참조해서 다시 up
+
+      - /Users/joungminju/IdeaProjects/excuse-me-backend/log:/usr/share/filebeat/log
+
+이렇게 바꾸니까 log파일 잡힘
+
+그럼 저거 바라보게 수정해야하지 않나
+
+    paths:
+      - usr/share/filebeat/log/*.log
+
+
+<img width="357" alt="스크린샷 2024-03-14 오전 12 26 30" src="https://github.com/choorai/excuse-me-backend/assets/81295661/b3cf9c93-b779-4e48-ad78-1efc4ad43cb0">
+
+.0.log 땜에 못잡나
+
+logback 수정해도 뭐..
+안뜬다
+ㅎ ㅎ. . 
+
+
+
+지금 문제 -> elk, filebeat 다 돌고 log 파일도 폴더내에 잡히는데 Filebeat -> stash로 보내주지 못하고 있음
+
