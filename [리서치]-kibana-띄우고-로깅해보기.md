@@ -170,3 +170,9 @@ filebeat.yml 설정에서 logstash:5400 -> localhost:5400으로 변경
 로그스태시에 애초에 이벤트가 안와서 es에 index pattern이라는 메뉴가 안잡히는 것
 
 
+https://velog.io/@ba93love/Docker-%EC%9C%84%EC%9D%98-%EC%9B%B9%EC%84%9C%EB%B2%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%B8%ED%8C%85-2-ELK-%EC%84%B8%ED%8C%85#elastic-search---elasticsearchconfigelasticsearchyml 
+
+이거 보고 
+
+에러 로그 찍힌거 보면서 해결해나가기
+
