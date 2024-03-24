@@ -161,3 +161,12 @@ https://velog.io/@gkqkehs7/Docker-volume%EC%99%80-Filebeat%EB%A5%BC-%EC%9D%B4%EC
 
 위에꺼 함 보자
 
+
+filebeat.yml 설정에서 logstash:5400 -> localhost:5400으로 변경
+잘 되는지 확인해보려고 localhost:9200 접속 ->  <img width="1557" alt="스크린샷 2024-03-24 오후 4 30 50" src="https://github.com/choorai/excuse-me-backend/assets/81295661/df1c5cf4-46c0-4cc3-b5df-7189670a8325"> 에러 발생
+
+
+
+로그스태시에 애초에 이벤트가 안와서 es에 index pattern이라는 메뉴가 안잡히는 것
+
+
