@@ -178,4 +178,6 @@ https://velog.io/@ba93love/Docker-%EC%9C%84%EC%9D%98-%EC%9B%B9%EC%84%9C%EB%B2%84
 
 "logstash에서 2024-03-31T14:52:47,067][WARN ][logstash.outputs.elasticsearch][main] Attempted to resurrect connection to dead ES instance, but got an error {:url=>"http://elastic:xxxxxx@localhost:9200/", :exception=>LogStash::Outputs::ElasticSearch::HttpClient::Pool::HostUnreachableError, :message=>"Elasticsearch Unreachable: [http://localhost:9200/][Manticore::SocketException] Connect to localhost:9200 [localhost/127.0.0.1] failed: Connection refused"}" 에러나요
 
+-> 
+<img width="488" alt="스크린샷 2024-04-03 오후 11 19 12" src="https://github.com/choorai/excuse-me-backend/assets/81295661/651d1968-b85b-4d4d-a680-50f54e54ff71">
 
