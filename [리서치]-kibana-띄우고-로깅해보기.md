@@ -181,3 +181,19 @@ https://velog.io/@ba93love/Docker-%EC%9C%84%EC%9D%98-%EC%9B%B9%EC%84%9C%EB%B2%84
 -> 
 <img width="488" alt="스크린샷 2024-04-03 오후 11 19 12" src="https://github.com/choorai/excuse-me-backend/assets/81295661/651d1968-b85b-4d4d-a680-50f54e54ff71">
 
+
+5601 접속하ㄱ니
+<img width="823" alt="스크린샷 2024-04-03 오후 11 23 11" src="https://github.com/choorai/excuse-me-backend/assets/81295661/22d47934-6457-443e-8311-5b9468b996ea">
+ㅎㅎㅎ..
+
+elasticsearch.yml에
+xpack.security.ena
+<img width="836" alt="스크린샷 2024-04-03 오후 11 32 20" src="https://github.com/choorai/excuse-me-backend/assets/81295661/d90837a6-6357-4b50-b68c-62da9d7e00c2">
+bled: false
+
+
+kibana.yml에서 elasticsearch.ssl.verificationMode: "none"
+
+해결 안됨
+
+위의 문제 해결하기
