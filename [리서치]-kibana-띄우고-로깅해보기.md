@@ -211,3 +211,6 @@ kibana.yml에서 elasticsearch.ssl.verificationMode: "none"
 근데 여전히 kibana->index patterns가 안뜸
 
 logstash Connect to elasticsearch:9200 [elasticsearch/172.21.0.2] failed: Connection refused
+
+
+### 너무 안돼서 새로 시작해야겠다~~~~~~~~~
