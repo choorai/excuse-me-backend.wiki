@@ -141,6 +141,9 @@ https://www.inflearn.com/questions/756481/docker-compose-yml-%EC%88%98%EC%A0%95%
 
 그럼 저거 바라보게 수정해야하지 않나
 
+
+### 너~~~무 안돼서 새로 시도해야겠다
+
     paths:
       - usr/share/filebeat/log/*.log
 
