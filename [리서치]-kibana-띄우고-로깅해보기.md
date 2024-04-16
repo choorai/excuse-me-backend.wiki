@@ -197,3 +197,14 @@ kibana.yml에서 elasticsearch.ssl.verificationMode: "none"
 해결 안됨
 
 위의 문제 해결하기
+
+
+그네 뭐 어쩌다보니 write EPROTO 1090D19AFFFF0000:error:0A00010B:SSL routines:ssl3_get_record:wrong version number:../deps/openssl/openssl/ssl/record/ssl3_record.c:354: 에러가 떴고
+
+
+그래서 elasticsearch.hosts; 주소 https -> http로 변경함
+
+
+근데 여전히 kibana->index patterns가 안뜸
+
+logstash Connect to elasticsearch:9200 [elasticsearch/172.21.0.2] failed: Connection refused
