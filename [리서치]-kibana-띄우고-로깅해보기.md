@@ -214,3 +214,8 @@ logstash Connect to elasticsearch:9200 [elasticsearch/172.21.0.2] failed: Connec
 
 
 ### 너무 안돼서 새로 시작해야겠다~~~~~~~~~
+
+https://dgjinsu.tistory.com/34
+얘도 똑같ㅇㅌ이 data stream이 아예 안잡힘
+
+
