@@ -219,3 +219,6 @@ https://dgjinsu.tistory.com/34
 얘도 똑같ㅇㅌ이 data stream이 아예 안잡힘
 
 
+https://velog.io/@tks7205/LogStash-%EC%82%AC%EC%9A%A9%EB%B0%A9%EB%B2%95filebeat-in-m2-mac
+etc 내에 filebeat 폴더가 업슨ㄴ데.. (* docker에서 elk 띄우고 로컬에서 filebeat 띄우려고헀었음)
+
