@@ -21,6 +21,12 @@
 - KIBANA_SYSTEM_PASSWORD
 수정해주기 ( -> changeme가 초기비밀번호)
 
+### ElasticSearch 설정
+`elasticsearch/config/elasticsearch.yml` 수정
+```
+```
+
+
 ### Logstash 설정
 `logstash/pipeline/logstash.conf` 수정
 
