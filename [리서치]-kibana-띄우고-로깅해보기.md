@@ -2,6 +2,8 @@
 ## (1) 전반적 구조
 ![image](https://github.com/choorai/excuse-me-backend/assets/81295661/bca24a95-883e-4c73-ab95-61dee3e7e8d3)
 
+이 부분에서 filebeat는 로컬에 띄울 것이고 (아래 docker-compose 활용해서 같이 띄워도되는데 !!! 자꾸 실패해서 일단 분리)
+나머지 elk는 docker-compose 활용해서 띄울 것
 
 
 # 1. ELK 스택 로컬에 띄우기
@@ -17,7 +19,7 @@
 - ELASTIC_PASSWORD
 - LOGSTASH_INTERNAL_PASSWORD
 - KIBANA_SYSTEM_PASSWORD
-수정해주기
+수정해주기 ( -> changeme가 초기비밀번호)
 
 ### Logstash 설정
 `logstash/pipeline/logstash.conf` 수정
@@ -27,22 +29,14 @@ input {
         beats {
                 port => 5044
         }
-
-        tcp {
-                port => 50000
-        }
 }
-
-
-## Add your filters / logstash plugins configuration here
 
 output {
         elasticsearch {
-                # filebeat에서 fields: index_name으로 넘어온 값을 인덱스로 전송
-                index => "%{[fields][index_name]}"
-                hosts => "elasticsearch:9200"
-                user => "logstash_internal"
+                hosts => "http://elasticsearch:9200"
+                user => "elastic"
                 password => "${LOGSTASH_INTERNAL_PASSWORD}"
+                index => "logstash-%{+YYYY.MM.dd}"
         }
 }
 ```
